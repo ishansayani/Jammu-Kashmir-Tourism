@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jammu & Kashmir - Paradise on Earth | Interactive 3D Journey</title>
+  <meta name="description"
+    content="Explore the breathtaking beauty of Jammu & Kashmir with 3D scroll animations, famous destinations, seasonal experiences, and immersive visual storytelling.">
+  <meta name="keywords"
+    content="Jammu Kashmir, Dal Lake, Gulmarg, Pahalgam, Sonamarg, Vaishno Devi, Chinar, Kashmir Tourism, Paradise on Earth">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <!-- 3D WebGL Canvas Backdrop -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-brand">
+      <div class="logo-symbol">
+        <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+      </div>
+      <div>
+        <span class="logo-text">Jammu & Kashmir</span>
+        <span class="logo-sub">Paradise on Earth</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="places.html" class="nav-link"><i class="fa-solid fa-compass"></i> Famous Places</a></li>
+      <li><a href="seasons.html" class="nav-link"><i class="fa-solid fa-cloud-sun"></i> Four Seasons</a></li>
+      <li><a href="heritage.html" class="nav-link"><i class="fa-solid fa-scroll"></i> Culture & Heritage</a></li>
+      <li><a href="planner.html" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Trip Planner</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="audio-toggle" class="audio-toggle-btn" title="Toggle Mountain Breeze Ambience">
+        <i class="fa-solid fa-volume-xmark"></i>
+        <span>Sound: Off</span>
+      </button>
+      <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="home">
+    <div class="badge-tag hero-badge">
+      <i class="fa-solid fa-sparkles"></i> Experience The Crown of India
+    </div>
+
+    <h1 class="hero-title gradient-text">
+      Where Heaven Touches <br> The Himalayas
+    </h1>
+
+    <p class="hero-subtitle">
+      Embark on an immersive 3D visual journey through pristine snow peaks, serene floating lakes, emerald valleys, and
+      centuries of rich cultural splendor.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="places.html" class="btn-primary">
+        Explore Destinations <i class="fa-solid fa-compass"></i>
+      </a>
+      <a href="planner.html" class="btn-secondary">
+        Plan Your Journey <i class="fa-solid fa-map-location-dot"></i>
+      </a>
+    </div>
+
+    <!-- Floating Stats Bar -->
+    <div class="hero-stats-wrapper">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" data-target="2730" data-suffix=" m">0</div>
+          <div class="stat-label">Avg. Elevation</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-target="15" data-suffix="+">0</div>
+          <div class="stat-label">Famous Lakes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-target="4" data-suffix=" Seasons">0</div>
+          <div class="stat-label">Distinct Climates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Pure Wonder</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a href="#featured-places" class="scroll-down-indicator">
+      <div class="mouse-icon">
+        <div class="wheel-dot"></div>
+      </div>
+      <span>SCROLL TO DISCOVER</span>
+    </a>
+  </header>
+
+  <!-- Featured Destinations Showcase Section -->
+  <section class="section" id="featured-places">
+    <div class="section-header reveal-on-scroll">
+      <span class="section-subtitle">Wonderland Jewels</span>
+      <h2 class="section-title gradient-text">Featured Destinations</h2>
+      <p class="section-desc">
+        Interact with the 3D cards below to preview Jammu & Kashmir's most iconic sanctuaries. Click below to view the
+        dedicated webpage.
+      </p>
+    </div>
+
+    <!-- Places 3D Grid -->
+    <div class="places-grid" id="places-container">
+      <!-- Places rendered dynamically via js/app.js -->
+    </div>
+
+    <div style="text-align: center; margin-top: 3.5rem;" class="reveal-on-scroll">
+      <a href="places.html" class="btn-primary" style="padding: 1.1rem 2.8rem; font-size: 1.05rem;">
+        View All 7 Destinations Webpage <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Seasons Experience Preview Section -->
+  <section class="section" id="seasons-preview">
+    <div class="season-section reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-subtitle">A Canvas of 4 Seasons</span>
+        <h2 class="section-title gradient-text">Kashmir in Every Season</h2>
+        <p class="section-desc">
+          Select a season below to transform the 3D background atmosphere and explore how the climate changes throughout
+          the year.
+        </p>
+      </div>
+
+      <!-- Season Tabs -->
+      <div class="season-tabs">
+        <div class="season-tab active" data-season="winter">
+          <span class="season-icon">❄️</span>
+          <h3 class="season-name">Winter</h3>
+          <span class="season-months">Dec - Feb</span>
+        </div>
+        <div class="season-tab" data-season="spring">
+          <span class="season-icon">🌷</span>
+          <h3 class="season-name">Spring</h3>
+          <span class="season-months">Mar - May</span>
+        </div>
+        <div class="season-tab" data-season="summer">
+          <span class="season-icon">🌲</span>
+          <h3 class="season-name">Summer</h3>
+          <span class="season-months">Jun - Aug</span>
+        </div>
+        <div class="season-tab" data-season="autumn">
+          <span class="season-icon">🍁</span>
+          <h3 class="season-name">Autumn</h3>
+          <span class="season-months">Sep - Nov</span>
+        </div>
+      </div>
+
+      <!-- Season Content Display -->
+      <div class="season-display-container" id="season-display">
+        <div class="season-info-col">
+          <h3 class="season-info-h3" id="season-title">Winter: Snow Wonderland</h3>
+          <p class="season-info-text" id="season-desc">
+            Gulmarg turns into one of Asia's premier skiing destinations. Powder-white snow carpets pine forests,
+            houseboats glow under icy mist, and frozen lakes glitter beneath crisp mountain skies.
+          </p>
+          <ul class="season-highlights-list" id="season-highlights">
+            <li><span class="check-icon">✓</span> World famous skiing & snowboarding in Gulmarg</li>
+            <li><span class="check-icon">✓</span> Apharwat Peak Cable Car Ride in heavy snowfall</li>
+            <li><span class="check-icon">✓</span> Cozy traditional Kangri & piping hot Kashmiri Kahwa</li>
+          </ul>
+
+          <div style="margin-top: 2rem;">
+            <a href="seasons.html" class="btn-secondary">
+              Open Full Four Seasons Webpage <i class="fa-solid fa-cloud-sun"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="season-visual-wrapper">
+          <img src="assets/gulmarg.jpg" alt="Winter Season Jammu Kashmir" class="season-visual-img" id="season-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cultural Heritage Teaser Section -->
+  <section class="section" id="heritage-preview">
+    <div class="section-header reveal-on-scroll">
+      <span class="section-subtitle">Centuries of Craftsmanship</span>
+      <h2 class="section-title gradient-text">Culture & Heritage Highlights</h2>
+      <p class="section-desc">
+        Explore hand-spun textiles, royal Wazwan feasts, Pampore saffron fields, and hand-carved cedar Shikaras.
+      </p>
+    </div>
+
+    <div class="heritage-grid">
+      <div class="heritage-card reveal-on-scroll">
+        <div class="heritage-icon-box">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <h3 class="heritage-title">Kashmiri Kahwa Tea</h3>
+        <p class="heritage-desc">
+          An aromatic green tea infused with green cardamom, saffron strands, cinnamon, and crushed almonds served in
+          traditional copper Samavars.
+        </p>
+      </div>
+
+      <div class="heritage-card reveal-on-scroll">
+        <div class="heritage-icon-box">
+          <i class="fa-solid fa-scroll"></i>
+        </div>
+        <h3 class="heritage-title">Pashmina & Kani Shawls</h3>
+        <p class="heritage-desc">
+          Hand-spun from the ultra-fine Changthangi cashmere goat wool, woven using intricate wooden Kani needles over
+          several months.
+        </p>
+      </div>
+
+      <div class="heritage-card reveal-on-scroll">
+        <div class="heritage-icon-box">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <h3 class="heritage-title">The Royal Wazwan Feast</h3>
+        <p class="heritage-desc">
+          A multi-course banquet of 36 traditional dishes prepared by master chefs (Vastas), featuring legendary Rogan
+          Josh and Rista.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3.5rem;" class="reveal-on-scroll">
+      <a href="heritage.html" class="btn-primary">
+        Open Culture & Heritage Webpage <i class="fa-solid fa-scroll"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Trip Planner Teaser Banner -->
+  <section class="section" id="planner-preview">
+    <div class="planner-card reveal-on-scroll" style="text-align: center; padding: 4rem 2rem;">
+      <div class="badge-tag" style="margin-bottom: 1rem;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Custom Explorer Tool
+      </div>
+      <h2 class="section-title gradient-text" style="margin-bottom: 1rem;">
+        Plan Your Dream Expedition
+      </h2>
+      <p class="section-desc" style="max-width: 650px; margin: 0 auto 2.5rem;">
+        Use our interactive itinerary generator on the dedicated Trip Planner webpage to customize your schedule, budget
+        tier, and duration.
+      </p>
+
+      <a href="planner.html" class="btn-primary" style="padding: 1.1rem 2.8rem; font-size: 1.05rem;">
+        Launch Interactive Trip Planner <i class="fa-solid fa-map-location-dot"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Place Details Interactive Modal -->
+  <div class="modal-overlay" id="place-modal">
+    <div class="modal-content-box">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close Modal">&times;</button>
+      <img src="" alt="" class="modal-hero-img" id="modal-img">
+      <div class="modal-body">
+        <div class="modal-header-meta">
+          <span class="card-badge" id="modal-badge">Location</span>
+          <span class="card-altitude" id="modal-altitude"><i class="fa-solid fa-mountain"></i> 0m</span>
+        </div>
+        <h2 class="modal-place-title gradient-text" id="modal-title">Place Title</h2>
+        <div class="modal-grid-info">
+          <div class="info-box-item">
+            <span>Best Season</span>
+            <strong id="modal-best-season">-</strong>
+          </div>
+          <div class="info-box-item">
+            <span>Ideal Duration</span>
+            <strong id="modal-duration">-</strong>
+          </div>
+          <div class="info-box-item">
+            <span>Key Activity</span>
+            <strong id="modal-activity">-</strong>
+          </div>
+        </div>
+        <p class="modal-desc" id="modal-full-desc"
+          style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;"></p>
+
+        <div class="modal-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn-primary" id="modal-audio-btn">
+            <i class="fa-solid fa-volume-high"></i> Play Location Ambience
+          </button>
+          <a href="planner.html" class="btn-secondary" id="modal-plan-btn">
+            Plan Expedition <i class="fa-solid fa-map-location-dot"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo-brand">
+          <div class="logo-symbol">
+            <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+          </div>
+          <div>
+            <span class="logo-text">Jammu & Kashmir</span>
+            <span class="logo-sub">Paradise on Earth</span>
+          </div>
+        </a>
+        <p>
+          "Gar firdaus bar-rue zamin ast, hami asto, hami asto, hami ast." <br>
+          <em>(If there is a paradise on earth, it is this, it is this, it is this.)</em>
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore Webpages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="places.html">Famous Places</a></li>
+          <li><a href="seasons.html">Four Seasons Experience</a></li>
+          <li><a href="heritage.html">Culture & Heritage Crafts</a></li>
+          <li><a href="planner.html">Trip Planner Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="places.html">Dal Lake, Srinagar</a></li>
+          <li><a href="places.html">Gulmarg Snow Slopes</a></li>
+          <li><a href="places.html">Pahalgam Betaab Valley</a></li>
+          <li><a href="places.html">Sonamarg Glacier</a></li>
+          <li><a href="places.html">Vaishno Devi Katra</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jammu & Kashmir Interactive Experience.<br><br>Created by : Ishan Sayani</p>
+    </div>
+  </footer>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

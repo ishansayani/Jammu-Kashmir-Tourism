@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four Seasons Experience | Jammu & Kashmir Tourism</title>
+  <meta name="description"
+    content="Experience Kashmir across 4 distinct seasons: Winter skiing in Gulmarg, Spring tulip festival in Srinagar, Summer alpine treks in Pahalgam, and Golden Chinar Autumn.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <!-- 3D WebGL Canvas Backdrop -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-brand">
+      <div class="logo-symbol">
+        <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+      </div>
+      <div>
+        <span class="logo-text">Jammu & Kashmir</span>
+        <span class="logo-sub">Paradise on Earth</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="places.html" class="nav-link"><i class="fa-solid fa-compass"></i> Famous Places</a></li>
+      <li><a href="seasons.html" class="nav-link active"><i class="fa-solid fa-cloud-sun"></i> Four Seasons</a></li>
+      <li><a href="heritage.html" class="nav-link"><i class="fa-solid fa-scroll"></i> Culture & Heritage</a></li>
+      <li><a href="planner.html" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Trip Planner</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="audio-toggle" class="audio-toggle-btn" title="Toggle Mountain Breeze Ambience">
+        <i class="fa-solid fa-volume-xmark"></i>
+        <span>Sound: Off</span>
+      </button>
+      <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero Header -->
+  <header class="page-hero">
+    <div class="badge-tag reveal-on-scroll">
+      <i class="fa-solid fa-cloud-sun"></i> Seasonal Atmosphere
+    </div>
+    <h1 class="page-hero-title gradient-text reveal-on-scroll">
+      Kashmir in Every Season
+    </h1>
+    <p class="page-hero-subtitle reveal-on-scroll">
+      Unlike any other region, Jammu & Kashmir transforms completely four times a year. Select a season below to dynamically change the 3D particle atmosphere.
+    </p>
+  </header>
+
+  <!-- Interactive 3D Season Transformer Section -->
+  <main class="section" style="padding-top: 1rem;">
+    <div class="season-section reveal-on-scroll">
+      <!-- Season Tabs -->
+      <div class="season-tabs">
+        <div class="season-tab active" data-season="winter">
+          <span class="season-icon">❄️</span>
+          <h3 class="season-name">Winter</h3>
+          <span class="season-months">Dec - Feb (-2°C to 7°C)</span>
+        </div>
+        <div class="season-tab" data-season="spring">
+          <span class="season-icon">🌷</span>
+          <h3 class="season-name">Spring</h3>
+          <span class="season-months">Mar - May (10°C to 20°C)</span>
+        </div>
+        <div class="season-tab" data-season="summer">
+          <span class="season-icon">🌲</span>
+          <h3 class="season-name">Summer</h3>
+          <span class="season-months">Jun - Aug (15°C to 30°C)</span>
+        </div>
+        <div class="season-tab" data-season="autumn">
+          <span class="season-icon">🍁</span>
+          <h3 class="season-name">Autumn</h3>
+          <span class="season-months">Sep - Nov (8°C to 22°C)</span>
+        </div>
+      </div>
+
+      <!-- Season Content Display -->
+      <div class="season-display-container" id="season-display">
+        <div class="season-info-col">
+          <h3 class="season-info-h3" id="season-title">Winter: Snow Wonderland (Dec - Feb)</h3>
+          <p class="season-info-text" id="season-desc">
+            Gulmarg transforms into a world-class skiing resort with powder snow. Dal Lake experiences icy mists, Kangri charcoal heaters warm traditional homes, and snowcapped mountains glow under crisp winter skies.
+          </p>
+          <ul class="season-highlights-list" id="season-highlights">
+            <li><span class="check-icon">✓</span> World famous skiing & snowboarding in Gulmarg</li>
+            <li><span class="check-icon">✓</span> Apharwat Peak Cable Car Ride over deep snow drifts</li>
+            <li><span class="check-icon">✓</span> Cozy traditional Kangri & piping hot Kashmiri Kahwa</li>
+          </ul>
+        </div>
+
+        <div class="season-visual-wrapper">
+          <img src="assets/gulmarg.jpg" alt="Winter Season Jammu Kashmir" class="season-visual-img" id="season-img">
+        </div>
+      </div>
+    </div>
+
+    <!-- Seasonal Comparison Grid -->
+    <div style="margin-top: 5rem;">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-subtitle">Year-Round Guide</span>
+        <h2 class="section-title gradient-text">What to Pack & What to Experience</h2>
+      </div>
+
+      <div class="heritage-grid">
+        <div class="heritage-card reveal-on-scroll">
+          <div class="heritage-icon-box" style="color: #38bdf8;">
+            <i class="fa-solid fa-snowflake"></i>
+          </div>
+          <h3 class="heritage-title">Winter (Dec - Feb)</h3>
+          <p class="heritage-desc">
+            <strong>Key Attractions:</strong> Skiing in Gulmarg, snow gondola rides, frozen lakes.<br>
+            <strong>Attire:</strong> Heavy woolens, thermals, waterproof boots, gloves, Kangri warmth.<br>
+            <strong>Special Food:</strong> Hot Kashmiri Kahwa, Harissa mutton porridge, Rogan Josh.
+          </p>
+        </div>
+
+        <div class="heritage-card reveal-on-scroll">
+          <div class="heritage-icon-box" style="color: #f472b6;">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3 class="heritage-title">Spring (Mar - May)</h3>
+          <p class="heritage-desc">
+            <strong>Key Attractions:</strong> Indira Gandhi Tulip Garden Bloom, Badamwari almond trees.<br>
+            <strong>Attire:</strong> Light woolens, jackets, comfortable walking shoes.<br>
+            <strong>Special Food:</strong> Fresh spring valley vegetables, Nadru (lotus stem) chips.
+          </p>
+        </div>
+
+        <div class="heritage-card reveal-on-scroll">
+          <div class="heritage-icon-box" style="color: #34d399;">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="heritage-title">Summer (Jun - Aug)</h3>
+          <p class="heritage-desc">
+            <strong>Key Attractions:</strong> Dal Lake Shikara rides, Pahalgam river rafting, Sonamarg glacier.<br>
+            <strong>Attire:</strong> Light cotton clothes, sunglasses, light jacket for mountain nights.<br>
+            <strong>Special Food:</strong> Fresh valley fruits, cherries, peaches, Kashmiri Modur Pulao.
+          </p>
+        </div>
+
+        <div class="heritage-card reveal-on-scroll">
+          <div class="heritage-icon-box" style="color: #f97316;">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h3 class="heritage-title">Autumn / Harud (Sep - Nov)</h3>
+          <p class="heritage-desc">
+            <strong>Key Attractions:</strong> Golden Chinar leaves in Shalimar Bagh, Pampore Saffron harvest.<br>
+            <strong>Attire:</strong> Medium sweaters, tweed coats, comfortable boots.<br>
+            <strong>Special Food:</strong> Saffron infused Kahwa, fresh Shopian red apples, walnuts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo-brand">
+          <div class="logo-symbol">
+            <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+          </div>
+          <div>
+            <span class="logo-text">Jammu & Kashmir</span>
+            <span class="logo-sub">Paradise on Earth</span>
+          </div>
+        </a>
+        <p>
+          "Gar firdaus bar-rue zamin ast, hami asto, hami asto, hami ast." <br>
+          <em>(If there is a paradise on earth, it is this, it is this, it is this.)</em>
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore Webpages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="places.html">Famous Places</a></li>
+          <li><a href="seasons.html">Four Seasons Experience</a></li>
+          <li><a href="heritage.html">Culture & Heritage Crafts</a></li>
+          <li><a href="planner.html">Trip Planner Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="places.html">Dal Lake, Srinagar</a></li>
+          <li><a href="places.html">Gulmarg Snow Slopes</a></li>
+          <li><a href="places.html">Pahalgam Betaab Valley</a></li>
+          <li><a href="places.html">Sonamarg Glacier</a></li>
+          <li><a href="places.html">Vaishno Devi Katra</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jammu & Kashmir Interactive Experience.<br><br>Created by : Ishan Sayani</p>
+    </div>
+  </footer>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

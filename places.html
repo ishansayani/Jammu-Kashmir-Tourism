@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Famous Places & Destinations | Jammu & Kashmir Tourism</title>
+  <meta name="description"
+    content="Discover legendary destinations of Jammu & Kashmir including Dal Lake, Gulmarg ski slopes, Pahalgam Betaab Valley, Sonamarg glacier, and Mata Vaishno Devi shrine.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <!-- 3D WebGL Canvas Backdrop -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-brand">
+      <div class="logo-symbol">
+        <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+      </div>
+      <div>
+        <span class="logo-text">Jammu & Kashmir</span>
+        <span class="logo-sub">Paradise on Earth</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="places.html" class="nav-link active"><i class="fa-solid fa-compass"></i> Famous Places</a></li>
+      <li><a href="seasons.html" class="nav-link"><i class="fa-solid fa-cloud-sun"></i> Four Seasons</a></li>
+      <li><a href="heritage.html" class="nav-link"><i class="fa-solid fa-scroll"></i> Culture & Heritage</a></li>
+      <li><a href="planner.html" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Trip Planner</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="audio-toggle" class="audio-toggle-btn" title="Toggle Mountain Breeze Ambience">
+        <i class="fa-solid fa-volume-xmark"></i>
+        <span>Sound: Off</span>
+      </button>
+      <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero Header -->
+  <header class="page-hero">
+    <div class="badge-tag reveal-on-scroll">
+      <i class="fa-solid fa-compass"></i> Destination Explorer
+    </div>
+    <h1 class="page-hero-title gradient-text reveal-on-scroll">
+      Famous Places of Jammu & Kashmir
+    </h1>
+    <p class="page-hero-subtitle reveal-on-scroll">
+      From mirror-like lakes and high altitude snow slopes to emerald green alpine valleys and sacred pilgrimage caves. Explore each wonderland jewel below.
+    </p>
+
+    <!-- Search Box -->
+    <div class="search-box-wrapper reveal-on-scroll">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="search-places-input" class="search-input" placeholder="Search places (e.g. Gulmarg, Dal Lake, Skiing, Saffron)...">
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="filter-bar reveal-on-scroll">
+      <button class="filter-btn active" data-filter="all">All Jewels</button>
+      <button class="filter-btn" data-filter="lakes">Lakes & Waters</button>
+      <button class="filter-btn" data-filter="snow">Snow & Peaks</button>
+      <button class="filter-btn" data-filter="valleys">Green Valleys</button>
+      <button class="filter-btn" data-filter="spiritual">Spiritual Pilgrimages</button>
+    </div>
+  </header>
+
+  <!-- Places 3D Grid Section -->
+  <main class="section" style="padding-top: 1rem;">
+    <div class="places-grid" id="places-container">
+      <!-- Places rendered dynamically via js/app.js -->
+    </div>
+  </main>
+
+  <!-- Place Details Interactive Modal -->
+  <div class="modal-overlay" id="place-modal">
+    <div class="modal-content-box">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close Modal">&times;</button>
+      <img src="" alt="" class="modal-hero-img" id="modal-img">
+      <div class="modal-body">
+        <div class="modal-header-meta">
+          <span class="card-badge" id="modal-badge">Location</span>
+          <span class="card-altitude" id="modal-altitude"><i class="fa-solid fa-mountain"></i> 0m</span>
+        </div>
+        <h2 class="modal-place-title gradient-text" id="modal-title">Place Title</h2>
+        <div class="modal-grid-info">
+          <div class="info-box-item">
+            <span>Best Season</span>
+            <strong id="modal-best-season">-</strong>
+          </div>
+          <div class="info-box-item">
+            <span>Ideal Duration</span>
+            <strong id="modal-duration">-</strong>
+          </div>
+          <div class="info-box-item">
+            <span>Key Activity</span>
+            <strong id="modal-activity">-</strong>
+          </div>
+        </div>
+        <p class="modal-desc" id="modal-full-desc"
+          style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;"></p>
+
+        <div class="modal-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn-primary" id="modal-audio-btn">
+            <i class="fa-solid fa-volume-high"></i> Play Location Ambience
+          </button>
+          <a href="planner.html" class="btn-secondary" id="modal-plan-btn">
+            Plan Expedition <i class="fa-solid fa-map-location-dot"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo-brand">
+          <div class="logo-symbol">
+            <img src="assets/logo.png" alt="Jammu & Kashmir Logo" class="logo-img">
+          </div>
+          <div>
+            <span class="logo-text">Jammu & Kashmir</span>
+            <span class="logo-sub">Paradise on Earth</span>
+          </div>
+        </a>
+        <p>
+          "Gar firdaus bar-rue zamin ast, hami asto, hami asto, hami ast." <br>
+          <em>(If there is a paradise on earth, it is this, it is this, it is this.)</em>
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore Webpages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="places.html">Famous Places</a></li>
+          <li><a href="seasons.html">Four Seasons Experience</a></li>
+          <li><a href="heritage.html">Culture & Heritage Crafts</a></li>
+          <li><a href="planner.html">Trip Planner Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="places.html">Dal Lake, Srinagar</a></li>
+          <li><a href="places.html">Gulmarg Snow Slopes</a></li>
+          <li><a href="places.html">Pahalgam Betaab Valley</a></li>
+          <li><a href="places.html">Sonamarg Glacier</a></li>
+          <li><a href="places.html">Vaishno Devi Katra</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jammu & Kashmir Interactive Experience.<br><br>Created by : Ishan Sayani</p>
+    </div>
+  </footer>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
